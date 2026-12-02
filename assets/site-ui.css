@@ -1,0 +1,168 @@
+/* From Uiverse.io by SouravBandyopadhyay - https://uiverse.io/SouravBandyopadhyay/giant-squid-24
+   MIT License, Copyright (c) SouravBandyopadhyay (Sourav Bandyopadhyay) */
+    .uv-card {
+      display: block;
+      position: relative;
+      max-width: 300px;
+      max-height: 320px;
+      border-radius: 10px;
+      padding: 2em 1.2em;
+      margin: 12px;
+      text-decoration: none;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #c3e6ec, #a7d1d9);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .uv-card:before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: -16px;
+      right: -16px;
+      background: linear-gradient(135deg, #364a60, #384c6c);
+      height: 32px;
+      width: 32px;
+      border-radius: 32px;
+      transform: scale(1);
+      transform-origin: 50% 50%;
+      transition: transform 0.35s ease-out;
+    }
+
+    .uv-card:hover:before {
+      transform: scale(28);
+    }
+
+    .uv-card-title {
+      color: #262626;
+      font-size: 1.5em;
+      line-height: normal;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+    }
+
+    .uv-small-desc {
+      font-size: 1em;
+      font-weight: 400;
+      line-height: 1.5em;
+      color: #452c2c;
+    }
+
+    .uv-card:hover .uv-small-desc {
+      transition: all 0.5s ease-out;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .uv-card:hover .uv-card-title {
+      transition: all 0.5s ease-out;
+      color: #ffffff;
+    }
+
+    .uv-go-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      width: 2em;
+      height: 2em;
+      overflow: hidden;
+      top: 0;
+      right: 0;
+      background: linear-gradient(135deg, #6293c8, #384c6c);
+      border-radius: 0 4px 0 32px;
+    }
+
+    .uv-go-arrow {
+      margin-top: -4px;
+      margin-right: -4px;
+      color: white;
+      font-family: courier, sans;
+    }
+
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
+   MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) */
+
+[data-pointer-bg] { overflow: hidden; }
+[data-pointer-bg]::before { z-index: 1; }
+[data-pointer-bg]::after { animation: ambient-drift 16s ease-in-out infinite alternate; }
+@keyframes ambient-drift { to { transform: translate(-12%, 13%) scale(1.15); } }
+.pointer-light {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: translate3d(var(--pointer-x, 50vw), var(--pointer-y, 50vh), 0);
+  transition: transform 250ms cubic-bezier(.2,.65,.3,1), opacity 440ms ease;
+}
+.pointer-light::before {
+  content: '';
+  position: absolute;
+  width: clamp(440px, 74vw, 940px);
+  aspect-ratio: 1;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(144,134,253,.26), rgba(92,88,196,.14) 24%, rgba(70,71,174,.045) 48%, transparent 70%);
+}
+[data-pointer-bg].is-following .pointer-light { opacity: 1; }
+
+.options { text-align: left; }
+.options > .uv-card { min-width: 0; }
+.uv-card-title, .uv-small-desc { display: block; }
+.uv-card > summary { display: block; cursor: pointer; list-style: none; }
+.uv-card > summary::-webkit-details-marker { display: none; }
+.uv-card:not([open]) > summary::after { content: ''; position: absolute; inset: 0; }
+.uv-card:focus-visible, .uv-card:has(> summary:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+.uv-card-detail { margin-top: .75em; padding-top: .65em; border-top: 1px solid currentColor; color: #452c2c; font-size: .9em; line-height: 1.65; }
+.uv-card:hover .uv-card-detail { color: #eef5ff; }
+
+.site-loader { box-sizing: border-box; position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 5; transform: translateX(-50%); pointer-events: none; display: grid; place-items: center; width: min(208px, calc(100vw - 32px)); min-height: 65px; padding: 9px 10px; border-radius: 18px; border: 1px solid rgba(170,151,255,.3); background: #181626f5; color: #f5f0ff; box-shadow: 0 10px 36px #0806136e; animation: loader-in 180ms ease-out both; }
+.site-loader[hidden] { display: none; }
+@keyframes loader-in { from { opacity: 0; } }
+.loader-name { font-size: 11px; letter-spacing: .12em; color: #d8d0f2; }
+.loader-word { position: relative; display: grid; place-items: center; height: 26px; width: 130px; font: 900 20px/1 system-ui, sans-serif; letter-spacing: .12em; color: #eee8ff; }
+.loader-band { position: absolute; clip-path: polygon(var(--start) 0, var(--end) 0, var(--end) 100%, var(--start) 100%); opacity: var(--alpha,.75); transform: scaleY(var(--depth,.85)); }
+.loader-band span { display: block; background: linear-gradient(90deg,#9987d8,#fff 44%,#d5baff 54%,#9987d8); background-size: 200% 100%; background-clip: text; color: transparent; animation: loader-scroll 1.9s cubic-bezier(.1,.6,.9,.4) infinite, loader-shine 1.9s linear infinite; }
+.loader-track { width: 94px; height: 2px; overflow: hidden; border-radius: 4px; background: #514766; }
+.loader-track::after { content: ''; display: block; width: 48%; height: 100%; border-radius: inherit; background: #d1b7ff; animation: loader-wobble 1.9s ease-in-out infinite alternate; }
+@keyframes loader-scroll { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes loader-shine { from { background-position: 0%; } to { background-position: 100%; } }
+@keyframes loader-wobble { from { transform: translateX(0); } to { transform: translateX(110%); } }
+
+.social-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 50px; width: 220px; border-radius: 16px; background: #e7e7e7; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(0.25,0.8,0.25,1); overflow: hidden; }
+.social-bar::before, .social-bar::after { position: absolute; display: flex; align-items: center; width: 50%; height: 100%; transition: 0.25s linear; z-index: 1; pointer-events: none; }
+.social-bar::before { content: ''; left: 0; justify-content: flex-end; background-color: #4d60b6; }
+.social-bar::after { content: ''; right: 0; justify-content: flex-start; background-color: #4453a6; }
+.social-bar:hover { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+.social-bar:hover::before { opacity: 0.5; transform: translateY(-100%); }
+.social-bar:hover::after { opacity: 0.5; transform: translateY(100%); }
+.social-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: rgba(255,255,255,0.92); font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.16em; text-indent: 0.16em; opacity: 1; transition: opacity 0.25s; z-index: 2; pointer-events: none; }
+.social-bar:hover .social-label { opacity: 0; z-index: -3; }
+.social-link { position: relative; z-index: 0; display: flex; align-items: center; justify-content: center; width: 25%; height: 100%; text-decoration: none; transition: 0.25s; }
+.social-link img { width: 25px; height: 25px; object-fit: contain; filter: drop-shadow(1px 1px rgba(31,74,121,0.7)); transform: scale(1); }
+.social-link:hover { background-color: rgba(249,244,255,0.774); animation: bounce 0.4s linear; }
+.social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@keyframes bounce { 40% { transform: scale(1.4); } 60% { transform: scale(0.8); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.uv-radio-group { --bg: rgba(255,255,255,0.06); --text: #e5e5e5; display: flex; position: relative; background: var(--bg); border-radius: 1rem; backdrop-filter: blur(12px); box-shadow: inset 1px 1px 4px rgba(255,255,255,0.2), inset -1px -1px 6px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.15); overflow: hidden; width: fit-content; }
+.uv-radio-group input { display: none; }
+.uv-radio-group label { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 80px; font-size: 14px; padding: 0.8rem 1.6rem; cursor: pointer; font-weight: 600; letter-spacing: 0.3px; color: var(--text); position: relative; z-index: 2; transition: color 0.3s ease-in-out; }
+.uv-radio-group label:hover { color: white; }
+.uv-radio-group input:checked + label { color: #fff; }
+.uv-glider { position: absolute; top: 0; bottom: 0; width: calc(100% / 3); border-radius: 1rem; z-index: 1; transition: transform 0.5s cubic-bezier(0.37,1.95,0.66,0.56), background 0.4s ease-in-out, box-shadow 0.4s ease-in-out; }
+#uv-silver:checked ~ .uv-glider { transform: translateX(0%); background: linear-gradient(135deg, #c0c0c055, #e0e0e0); box-shadow: 0 0 18px rgba(192,192,192,0.5), 0 0 10px rgba(255,255,255,0.4) inset; }
+#uv-gold:checked ~ .uv-glider { transform: translateX(100%); background: linear-gradient(135deg, #ffd70055, #ffcc00); box-shadow: 0 0 18px rgba(255,215,0,0.5), 0 0 10px rgba(255,235,150,0.4) inset; }
+#uv-platinum:checked ~ .uv-glider { transform: translateX(200%); background: linear-gradient(135deg, #d0e7ff55, #a0d8ff); box-shadow: 0 0 18px rgba(160,216,255,0.5), 0 0 10px rgba(200,240,255,0.4) inset; }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.header-actions > .btn { flex: none; padding-inline: 16px; white-space: nowrap; }
+.header-actions .uv-radio-group input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.header-actions .uv-radio-group label { flex: 1 0 0; min-width: 90px; padding-inline: 8px; white-space: nowrap; }
+.header-actions .uv-radio-group input:focus-visible + label { outline: 2px solid #fff; outline-offset: -4px; border-radius: 1rem; }
+.home-platforms { display: flex; align-items: center; }
+@media (max-width: 540px) { .page > header { flex-wrap: wrap; gap: 12px; padding-inline: 14px; } .header-actions { margin-left: auto; gap: 8px; } .header-actions .uv-radio-group label { min-width: 68px; padding-inline: 2px; font-size: 13px; } }
+.home-platforms .social-bar:is(:has(.social-link:focus-visible), .is-revealed)::before { opacity: 0.5; transform: translateY(-100%); }
+.home-platforms .social-bar:is(:has(.social-link:focus-visible), .is-revealed)::after { opacity: 0.5; transform: translateY(100%); }
+.home-platforms .social-bar:is(:has(.social-link:focus-visible), .is-revealed) .social-label { opacity: 0; z-index: -3; }

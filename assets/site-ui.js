@@ -48,6 +48,7 @@ if (backdrop) {
   };
   window.addEventListener('pointermove', event => {
     if (!motion.matches || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+    // Competing background frames are unnecessary while the pointer is on a control.
     if (event.target.closest?.('.social-bar, .uv-radio-group, .uv-card, .btn, .nav a')) {
       if (queued) cancelAnimationFrame(queued);
       queued = 0;
@@ -69,6 +70,7 @@ if (backdrop) {
 
 const platformBar = document.querySelector('.home-platforms .social-bar');
 if (platformBar) {
+  // Use the actual pointer so WebViews without hover media support still animate.
   for (const target of [platformBar, ...platformBar.querySelectorAll('.social-link')]) {
     target.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse' || event.pointerType === 'pen') target.classList.add('is-pointer-over');
@@ -102,7 +104,7 @@ const localeRows = [
   ['抖音', 'Douyin', '抖音'], ['快手', 'Kuaishou', '快手'], ['小红书', 'Xiaohongshu', '小紅書'], ['B站', 'Bilibili', 'B 站'],
   ['本地电脑部署 · 网页原型', 'Local deployment · Web prototype', '本機部署 · 網頁原型'],
   ['欢迎使用你的', 'Welcome to your', '歡迎使用你的'], ['本地网站', 'local website', '本機網站'],
-  ['从这里进入你的本地网站。当前 Pages 版本为静态预览，注册、登录和数据库功能需要后端服务支持。', 'Get started with your local website. This Pages preview is static; registration, login and database features need a backend service.', '從這裡進入你的本機網站。目前 Pages 版本為靜態預覽，註冊、登入和資料庫功能需要後端服務支援。'],
+  ['从这里进入你的本地网站。现在可以注册和登录，其他功能后续按需加入。', 'Get started with your local website. Create an account or log in. More features can be added later.', '從這裡進入你的本機網站。現在可以註冊和登入，其他功能日後可按需加入。'],
   ['进入系统', 'Get started', '進入系統'], ['网站公告', 'Site notices', '網站公告'],
   ['功能方向待定', 'Features to come', '功能方向待定'],
   ['先保留通用主界面，后续再扩展网站功能。', 'This is the starting page. More features can be added later.', '先保留通用首頁，日後再擴充網站功能。'],

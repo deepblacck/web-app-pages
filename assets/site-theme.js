@@ -51,12 +51,10 @@
           fade();
           return;
         }
-        // Snapshot the old page; the new page is revealed through a feathered diagonal mask.
         root.classList.remove('theme-changing', 'theme-icon-play');
         root.dataset.themeWipe = next;
         try {
           const guard = () => {
-            // Pre-arm a fade only when native capture proves unavailable before the callback.
             if (document.visibilityState === 'visible') commit();
             else fade();
           };
